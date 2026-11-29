@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - All Saints' Anglican Church Yaba</title>
+<link rel="apple-touch-icon" sizes="180x180" href="img/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="img/favicon_io/site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ══ HERO SECTION ══ */
+    .hero{
+      margin-top: 60px;
+      height: 20vh;
+    }
+    #hero-inner{
+      color: white;
+      text-align: center;
+      font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      margin-top: -25px;
+    }
+    #hero-inner h1{
+      font-size: 2.5em;
+    }
+    #hero-inner p{
+      font-size: 0.8em;
+      margin-top: 10px;
+    }
+
+    /* ══ SHEPHERDS SECTION ══ */
+    .shepherds-section {
+      padding: 4rem 2rem;
+      background: white;
+    }
+
+    .shepherds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .shepherd-card {
+      background: var(--ivory);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .shepherd-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .shepherd-image {
+      width: 100%;
+      height: 280px;
+      background: var(--light-gray);
+      overflow: hidden;
+    }
+
+    .shepherd-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shepherd-info {
+      padding: 2rem;
+    }
+
+    .shepherd-name {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .shepherd-title {
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .shepherd-bio {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .shepherd-contact {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .shepherd-contact a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .shepherd-contact a:hover {
+      color: var(--navy);
+    }
+
+    /* ══ SHEPHERD POP-UP ══ */
+    .shepherd-title{
+      cursor: pointer;
+      display: inline-block;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .shepherd-title:hover,
+    .shepherd-title:focus-visible{
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+      outline: none;
+    }
+    .shepherd-title::after{
+      content: " – View profile";
+      text-transform: none;
+      font-weight: 500;
+      letter-spacing: 0;
+      opacity: 0.75;
+    }
+    .shepherd-full-bio{ display: none; }
+
+    .shepherd-modal{
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(10, 20, 40, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .shepherd-modal.open{
+      opacity: 1;
+      visibility: visible;
+    }
+    .shepherd-modal-box{
+      position: relative;
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      transform: translateY(24px);
+      transition: transform 0.3s ease;
+    }
+    .shepherd-modal.open .shepherd-modal-box{
+      transform: translateY(0);
+    }
+    .shepherd-modal-img{
+      background: var(--light-gray);
+      min-height: 320px;
+    }
+    .shepherd-modal-img img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shepherd-modal-body{
+      padding: 2.5rem 2rem 2rem;
+      overflow-y: auto;
+    }
+    .shepherd-modal-name{
+      font-family: 'Crimson Text', serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .shepherd-modal-title{
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .shepherd-modal-text p{
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .shepherd-modal-close{
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.3s ease;
+    }
+    .shepherd-modal-close:hover,
+    .shepherd-modal-close:focus-visible{
+      background: var(--gold);
+      outline: none;
+    }
+    body.modal-open{ overflow: hidden; }
+
+    @media (max-width: 700px){
+      .shepherd-modal-box{
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .shepherd-modal-img{ min-height: 0; height: 260px; }
+      .shepherd-modal-body{ overflow: visible; padding: 1.5rem 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .shepherd-modal, .shepherd-modal-box{ transition: none; }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 768px) {
+    #hero-inner{font-size: 10px;
+      margin-bottom: 20px;
+    }
+    .shepherds-grid { grid-template-columns: 1fr;}
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ══ NAVIGATION ══ -->
+  <nav>
+    <div class="nav-logo">
+      <img src="img/BackgroundEraser_20260615_112451169.png" alt="All Saints' Logo">
+      <p>All Saints' Anglican Church Yaba <br><i>Diocese of Lagos Mainland · Anglican Communion</i></p>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#story">About Us</a></li>
+      <li><a href="index.html#sermons">Sermons</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="index.html#live">Live Streaming</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="#giving" class="nav-give">Give</a></li>
+  </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+  <div class="hero-bg">
+    <img class="hero-slide" src="img/front of the chrch.jpg" alt="image 1">
+    <img class="hero-slide" src="img/maxresdefault.jpg" alt="image 2">
+    <img class="hero-slide" src="img/IMG_20260614_125352.jpg" alt="image 3">
+    <img class="hero-slide" src="img/unnamed.webp" alt="image 4">
+    <img class="hero-slide" src="img/IMG_20260614_125649.jpg" alt="image 5">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <div id="hero-inner">
+    <h1>About All Saints' Anglican Church</h1>
+    <p>A vibrant community rooted in faith, tradition, and service to our beloved city of Lagos</p>
+  </div>
+</section>
+
+  <!-- ══ OUR STORY ══ -->
+<section id="story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div>
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">A Brief History</h2>
+        <div class="section-rule"></div>
+        <h3>Founded in Faith, Growing in Grace</h3>
+          <p class="section-body">
+            All Saints' Anglican Church Yaba has stood as a beacon of faith in the heart of Yaba for generations. Established in the rich Anglican tradition, our church has been a spiritual home to countless families, a place where the Gospel is proclaimed faithfully and lives are transformed by Christ's love.
+          </p>
+          <p class="section-body">
+            Throughout our history, we have remained steadfast in our commitment to preaching the Word of God, celebrating the sacraments, and serving our community with compassion and integrity. Our parish has grown from a small gathering to a vibrant congregation that reflects the diversity and warmth of Lagos.
+          </p>
+          <p class="section-body">
+            We believe that every person is created in the image of God, and we exist to draw people into a living, transformative relationship with Jesus Christ. Rooted in the liturgical traditions of the Anglican Communion and guided by Scripture, we blend reverent worship with Spirit-filled ministry.
+          </p>
+      </div>
+      <div class="story-img-box">
+        <div class="img-placeholder"><img src="img/IMG_20260614_125649.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ══ GALLERY ══ -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-label">Visual Moments</p>
+        <h2 class="section-title">Church Gallery</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="img/gallery-2.jpg" alt="Sanctuary view">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">Sanctuary</div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/gallery-1.jpg" alt="Worship service">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">Sunday Worship</div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/gallery-3.jpg" alt="Community service">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">Community Outreach</div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/gallery-4.jpg" alt="Choir ministry">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">Choir Ministry</div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/gallery-5.jpg" alt="Children's ministry">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">Children's Ministry</div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/gallery-6.jpg" alt="Fellowship gathering">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-text">Fellowship</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SHEPHERDS ══ -->
+  <section id="shepherds" class="shepherds-section">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-label">Church Leadership</p>
+        <h2 class="section-title">Our Shepherds</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="shepherds-grid">
+        <div class="shepherd-card">
+          <div class="shepherd-image">
+            <img src="img/Vicar img-1.jpg" alt="Vicar">
+          </div>
+          <div class="shepherd-info">
+            <div class="shepherd-name">Ven. Jimi Ebesuwa</div>
+            <div class="shepherd-title" tabindex="0" role="button">Vicar</div>
+            <div class="shepherd-full-bio">
+              <p>As Vicar, Ven. Jimi Ebesuwa oversees the spiritual life and pastoral care of All Saints' Anglican Church Yaba. He leads the congregation in worship, the preaching of God's Word and the celebration of the sacraments.</p>
+              <p>[Add a fuller write-up here: background, call to ministry, years of service, areas of focus, and a personal message to the congregation.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="shepherd-card">
+          <div class="shepherd-image">
+            <img src="img/priests/priest 4.jpg" alt="Assisting Priest">
+          </div>
+          <div class="shepherd-info">
+            <div class="shepherd-name">Ven. Stevenson Adedeji</div>
+            <div class="shepherd-title" tabindex="0" role="button">Assisting Priest</div>
+            <div class="shepherd-full-bio">
+              <p>Ven. Stevenson Adedeji serves as an Assisting Priest under the Vicar, Ven. Jimi Ebesuwa, sharing in the pastoral and sacramental ministry of the parish.</p>
+              <p>[Add a fuller write-up here: background, call to ministry, years of service and areas of focus.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="shepherd-card">
+          <div class="shepherd-image">
+            <img src="img/priests/priest 5.jpg" alt="Assisting Priest">
+          </div>
+          <div class="shepherd-info">
+            <div class="shepherd-name">Rev. Canon. Sebestian Ejofor</div>
+            <div class="shepherd-title" tabindex="0" role="button">Assisting Priest</div>
+              <div class="shepherd-full-bio">
+              <p>Rev. Canon Sebestian Ejofor serves as an Assisting Priest under the Vicar, Ven. Jimi Ebesuwa, sharing in the pastoral and sacramental ministry of the parish.</p>
+              <p>[Add a fuller write-up here: background, call to ministry, years of service and areas of focus.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="shepherd-card">
+          <div class="shepherd-image">
+            <img src="img/priests/priest 2.jpg" alt="Assisting Priest">
+          </div>
+          <div class="shepherd-info">
+            <div class="shepherd-name">Rev. Tunde Ogungbe</div>
+            <div class="shepherd-title" tabindex="0" role="button">Assisting Priest</div>
+            <div class="shepherd-full-bio">
+              <p>Rev. Tunde Ogungbe serves as an Assisting Priest under the Vicar, Ven. Jimi Ebesuwa, sharing in the pastoral and sacramental ministry of the parish.</p>
+              <p>[Add a fuller write-up here: background, call to ministry, years of service and areas of focus.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="shepherd-card">
+          <div class="shepherd-image">
+            <img src="img/priests/priest 3.jpg" alt="Assisting Priest">
+          </div>
+          <div class="shepherd-info">
+            <div class="shepherd-name">Rev. Olabisi Ashaju</div>
+            <div class="shepherd-title" tabindex="0" role="button">Assisting Priest</div>
+            <div class="shepherd-full-bio">
+              <p>Rev. Olabisi Ashaju serves as an Assisting Priest under the Vicar, Ven. Jimi Ebesuwa, sharing in the pastoral and sacramental ministry of the parish.</p>
+              <p>[Add a fuller write-up here: background, call to ministry, years of service and areas of focus.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="shepherd-card">
+          <div class="shepherd-image">
+            <img src="img/priests/priest 1.jpg" alt="Assisting Priest">
+          </div>
+          <div class="shepherd-info">
+            <div class="shepherd-name">Rev. Adekunle Adebiyi</div>
+            <div class="shepherd-title" tabindex="0" role="button">Assisting Priest</div>
+            <div class="shepherd-full-bio">
+              <p>Rev. Adekunle Adebiyi serves as an Assisting Priest under the Vicar, Ven. Jimi Ebesuwa, sharing in the pastoral and sacramental ministry of the parish.</p>
+              <p>[Add a fuller write-up here: background, call to ministry, years of service and areas of focus.]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SHEPHERD POP-UP ══ -->
+  <div class="shepherd-modal" id="shepherdModal" aria-hidden="true">
+    <div class="shepherd-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="shepherd-modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="shepherd-modal-img"><img id="modalImg" src="" alt=""></div>
+      <div class="shepherd-modal-body">
+        <h3 class="shepherd-modal-name" id="modalName"></h3>
+        <div class="shepherd-modal-title" id="modalTitle"></div>
+        <div class="shepherd-modal-text" id="modalText"></div>
+      </div>
+    </div>
+  </div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>All Saints' Anglican Church</h5>
+      <p>A house of prayer for all people, gathered in worship and sent out in service within the Diocese of Lagos Mainland, Church of Nigeria (Anglican Communion).</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#sermons">Sermons</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#news">News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Follow Us</h5>
+      <div class="social-row">
+        <a href="https://www.facebook.com/allsaintsanglicanchurchyaba/" target="_blank" title="Facebook"><img src="img/FB.png" alt=""></a>
+        <a href="https://www.instagram.com/allsaintsanglicanchurchyaba/" target="_blank" title="Instagram"><img src="img/IG.png" alt=""></a>
+        <a href="https://www.youtube.com/@AllSaintsAnglicanYaba?sub_confirmation=1" target="_blank" title="YouTube"><img src="img/YT.png" alt="" id="YT"></a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <span>© 2026 All Saints' Anglican Church Yaba. All rights reserved.</span>
+  </div>
+</footer>
+
+  <script src="js/season.js">
+    // Mobile menu toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+    
+    document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+  // Shepherd pop-up
+  (function () {
+    const modal = document.getElementById('shepherdModal');
+    const mImg = document.getElementById('modalImg');
+    const mName = document.getElementById('modalName');
+    const mTitle = document.getElementById('modalTitle');
+    const mText = document.getElementById('modalText');
+    let lastFocused = null;
+
+    function openModal(card) {
+      const img = card.querySelector('.shepherd-image img');
+      mImg.src = img.getAttribute('src');
+      mImg.alt = card.querySelector('.shepherd-name').textContent;
+      mName.textContent = card.querySelector('.shepherd-name').textContent;
+      mTitle.textContent = card.querySelector('.shepherd-title').childNodes[0].textContent.trim();
+      mText.innerHTML = card.querySelector('.shepherd-full-bio').innerHTML;
+      lastFocused = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      document.getElementById('modalClose').focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll('.shepherd-title').forEach(title => {
+      const card = title.closest('.shepherd-card');
+      title.addEventListener('click', () => openModal(card));
+      title.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); }
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  })();
+  </script>
+</body>
+</html>
