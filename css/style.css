@@ -17,6 +17,7 @@
   --white: #ffffff;
   --gray: #666666;
   --green: #008000;
+  --purple: #4b1d6e;
 
   /* ---- Default liturgical season colour (Trinity / Ordinary Time = green) ----
      These three variables are what actually drive the nav, buttons and
@@ -223,7 +224,7 @@ nav {
     top: 64px;
     left: 0;
     right: 0;
-    background: var(--green);
+    background: var(--season);
     flex-direction: column;
     align-items: flex-start;
     padding: 20px;
@@ -373,11 +374,11 @@ nav {
   background: var(--season-dark);
 }
 .btn-secondary {
-  background: var(--green);
+  background: var(--season);
   color: #ffffff;
 }
 .btn-secondary:hover {
-  background: red;
+  background: var(--season-dark);
 }
 .btn-ghost {
   background: transparent;
@@ -430,7 +431,7 @@ nav {
 .gold-divider {
   width: 100%;
   height: 2px;
-  background: var(--green);
+  background: var(--season-dark);
 }
 
 /* ==========================
@@ -454,7 +455,7 @@ nav {
   font-size: 14px;
   font-weight: 600;
   color: #ffffff;
-  border: 1px solid var(--green);
+  border: 1px solid var(--season);
   border-radius: 4px;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -665,7 +666,7 @@ section {
   font-size: 13px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--season);
   margin-bottom: 8px;
   font-weight: 600;
 }
@@ -678,7 +679,7 @@ section {
 .section-rule {
   width: 50px;
   height: 3px;
-  /* background: var(--gold); */
+  background: var(--season-dark);
   margin-bottom: 24px;
 }
 .section-body {
@@ -708,7 +709,7 @@ section {
 }
 
 /* alternating background colors */
-#story, #sermons, #news { background: var(--lightblue); }
+#story, #sermons, #news { background: var(--season-light); }
 #events, #giving, #contact { background: #ffffff; }
 
 /* ==========================
@@ -1154,7 +1155,101 @@ footer {
 @media (max-width: 800px) {
   .values-grid { grid-template-columns: 1fr; }
 }
+    /* ══ SHEPHERDS SECTION ══ */
+    .shepherds-section {
+      padding: 4rem 2rem;
+      background: white;
+    }
 
+    .shepherds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .shepherd-card {
+      background: var(--ivory);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .shepherd-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .shepherd-image {
+      width: 100%;
+      height: 280px;
+      background: var(--light-gray);
+      overflow: hidden;
+    }
+
+    .shepherd-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shepherd-info {
+      padding: 2rem;
+    }
+
+    .shepherd-name {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .shepherd-title {
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .shepherd-bio {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .shepherd-contact {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .shepherd-contact a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .shepherd-contact a:hover {
+      color: var(--navy);
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 768px) {
+    #hero-inner{font-size: 10px;
+      margin-bottom: 20px;
+    }
+    .shepherds-grid { grid-template-columns: 1fr;}
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 /* =============================================================================
    ABOUT US — HISTORY TIMELINE
    ============================================================================= */
